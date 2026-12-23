@@ -1,10 +1,13 @@
 import { fileURLToPath } from "node:url";
 import { buildMacros } from "@embroider/macros/babel";
 
+import elementHelperPolyfill from "./element-helper-polyfill.mjs";
+
 const macros = buildMacros();
 
 export default {
   plugins: [
+    elementHelperPolyfill,
     [
       "@babel/plugin-transform-typescript",
       {
